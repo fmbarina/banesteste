@@ -3,7 +3,10 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
+import eslintReact from "@eslint-react/eslint-plugin";
 import { defineConfig, globalIgnores } from 'eslint/config'
+import jsxA11yX from 'eslint-plugin-jsx-a11y-x';
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -15,7 +18,16 @@ export default defineConfig([
       tseslint.configs.stylisticTypeChecked,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
+      eslintReact.configs["recommended-typescript"],
+      jsxA11yX.configs.recommended,
     ],
+    plugins: {
+      'simple-import-sort': simpleImportSort,
+    },
+    rules: {
+      'simple-import-sort/imports': 'error',
+      'simple-import-sort/exports': 'error',
+    },
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
