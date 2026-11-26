@@ -1,11 +1,13 @@
-import "./App.css";
+import clienteService from "./services/ClienteService";
 
-import { useState } from "react";
-
-function App() {
-
+function App({ skipped }: { skipped: number }) {
+  const { totalItems } = clienteService.list({ page: 1 });
   return (
-
+    <main>
+      <h1>Clientes</h1>
+      <p>Total de clientes: {totalItems}</p>
+      {skipped > 0 && <p role="status">Registros não carregados: {skipped}</p>}
+    </main>
   );
 }
 

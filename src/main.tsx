@@ -4,9 +4,29 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import App from "./App.tsx";
+import agenciaService from "./services/AgenciaService";
+import clienteService from "./services/ClienteService";
+import contaService from "./services/ContaService";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+
+async function start() {
+  root.render(<p role="status">Carregando dados…</p>);
+  try {
+    const skipped = await Promise.all([
+      clienteService.load(),
+      contaService.load(),
+      agenciaService.load(),
+    ]);
+    root.render(
+      <StrictMode>
+        <App skipped={skipped.reduce((sum, count) => sum + count, 0)} />
+      </StrictMode>,
+    );
+  } catch (error) {
+    console.error("Could not load spreadsheet data", error);
+    root.render(<p role="alert">Não foi possível carregar os dados.</p>);
+  }
+}
+
+void start();
