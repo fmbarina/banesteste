@@ -30,7 +30,7 @@ export default function ListingScreen() {
     const direction = sort?.key === key ? sort.direction : undefined;
     let Icon = ArrowUpDown;
     if (direction) {
-      Icon = direction === "asc" ? ArrowUp : ArrowDown
+      Icon = direction === "asc" ? ArrowUp : ArrowDown;
     }
     return (
       <th
@@ -73,11 +73,12 @@ export default function ListingScreen() {
               <thead>
                 <tr>
                   {sortHeader("nome", "Cliente")}
-                  {sortHeader("cpfCnpj", "CPF / CNPJ")}
+                  {sortHeader("cpfCnpj", "CPF / CNPJ", styles.document)}
                   {sortHeader("agencia", "Agência")}
                   {sortHeader("rendaAnual", "Renda anual", styles.amount)}
                   {sortHeader("patrimonio", "Patrimônio", styles.amount)}
-                  <td aria-hidden="true" />
+                  {/* Essa coluna final é só pra seta ter seu espaço reservado  */}
+                  <td className={styles.chevron} aria-hidden="true" />
                 </tr>
               </thead>
               <tbody>
@@ -87,7 +88,7 @@ export default function ListingScreen() {
                       <ClienteIdentity cliente={cliente} />
                     </td>
                     <td className="numeric">{document}</td>
-                    <td>{agencia}</td>
+                    <td className="truncate">{agencia}</td>
                     <td className={`numeric ${styles.amount}`}>
                       {formatCurrency(cliente.rendaAnual)}
                     </td>

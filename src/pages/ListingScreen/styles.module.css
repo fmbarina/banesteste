@@ -84,6 +84,7 @@
     display: table;
     font-size: 0.94rem;
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     text-align: left;
   }
@@ -129,8 +130,12 @@
     text-align: left;
   }
 
+  .document {
+    width: 12rem;
+  }
+
   .table .chevron {
-    width: 1%;
+    width: 2rem;
     padding-inline-start: 0;
     color: var(--foreground-secondary);
   }
@@ -139,6 +144,7 @@
 @media (--desktop) {
   .amount {
     display: table-cell;
+    width: 9.8rem;
     text-align: right;
     white-space: nowrap;
   }

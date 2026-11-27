@@ -18,7 +18,7 @@ export default function ClienteIdentity({ cliente }: { cliente: Cliente }) {
         {initials}
       </span>
       <div>
-        <strong>{name}</strong>
+        <strong className="truncate">{name}</strong>
         <span className={`truncate ${styles.email}`}>{cliente.email}</span>
       </div>
     </div>
