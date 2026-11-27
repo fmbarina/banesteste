@@ -1,0 +1,86 @@
+.controls {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--background-surface);
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--corner-radius);
+  font-size: var(--font-size-small);
+}
+
+.controls > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+.controls > button svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.7;
+}
+
+.controls > button + button {
+  border-inline-start: 1px solid var(--border-neutral);
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.controls button:enabled:hover {
+  background: var(--background-inset);
+}
+
+.jump {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-rows: minmax(2.75rem, auto);
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-neutral);
+  background: var(--background-surface);
+}
+
+.jump input,
+.jump button {
+  min-width: 0;
+  padding-inline: 0.75rem;
+  background: var(--background-surface);
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--corner-radius);
+  color: inherit;
+  font: inherit;
+}
+
+.jump button {
+  min-width: 2.75rem;
+  cursor: pointer;
+}
+
+@media (--tablet) {
+  .controls {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .controls > button {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .jump {
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline: 0;
+    border: 1px solid var(--border-neutral);
+    border-radius: var(--corner-radius);
+  }
+}

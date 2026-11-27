@@ -1,0 +1,54 @@
+.bar {
+  border-bottom: 1px solid var(--border-neutral);
+  background: var(--background-surface);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.25rem;
+}
+
+.row > a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.toggle {
+  width: 2.7rem;
+  height: 2.7rem;
+  color: var(--foreground-secondary);
+  border-radius: var(--corner-radius);
+}
+
+.toggle:hover {
+  color: var(--foreground-primary);
+}
+
+.moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .moon {
+    display: block;
+  }
+
+  :root:not([data-theme]) .sun {
+    display: none;
+  }
+}

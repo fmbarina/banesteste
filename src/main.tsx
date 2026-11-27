@@ -11,7 +11,11 @@ import contaService from "./services/ContaService";
 const root = createRoot(document.getElementById("root")!);
 
 async function start() {
-  root.render(<p role="status">Carregando dados…</p>);
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
   try {
     const skipped = await Promise.all([
       clienteService.load(),
@@ -25,7 +29,11 @@ async function start() {
     );
   } catch (error) {
     console.error("Could not load spreadsheet data", error);
-    root.render(<p role="alert">Não foi possível carregar os dados.</p>);
+    root.render(
+      <StrictMode>
+        <App failed />
+      </StrictMode>,
+    );
   }
 }
 

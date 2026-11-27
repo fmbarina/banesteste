@@ -1,0 +1,32 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+  background: var(--background-surface);
+  color: var(--foreground-secondary);
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--corner-radius);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.65rem;
+  background: transparent;
+  border: 0;
+  color: var(--foreground-primary);
+  font: inherit;
+}
+
+.field:focus-within {
+  outline: 2px solid var(--foreground-primary);
+}
+
+.field input:focus {
+  outline: none;
+}
+
+.field button {
+  padding: 0.5rem;
+}

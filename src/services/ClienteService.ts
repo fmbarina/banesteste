@@ -15,7 +15,7 @@ import {
 } from "../utils/StringUtils";
 import agenciaService from "./AgenciaService";
 
-const pageSize = 10;
+export const pageSize = 10;
 const collator = new Intl.Collator("pt-BR");
 
 function isValidAmount(value: number): boolean {
@@ -49,12 +49,25 @@ class ClienteService {
     let matches = this.records;
 
     if (filter) {
-      const { search = "", agencia, documentKind, minRenda, minPatrimonio } = filter;
+      const {
+        search = "",
+        agencia,
+        documentKind,
+        minRenda,
+        minPatrimonio,
+      } = filter;
       const key = search.trim().toLowerCase();
       const docKey = normalizeDocument(key);
 
       matches = this.records.filter(
-        ({ nome, nomeSocial, cpfCnpj, rendaAnual, patrimonio, codigoAgencia }) => {
+        ({
+          nome,
+          nomeSocial,
+          cpfCnpj,
+          rendaAnual,
+          patrimonio,
+          codigoAgencia,
+        }) => {
           if (documentKind === "cpf" && cpfCnpj.length !== 11) return false;
           if (documentKind === "cnpj" && cpfCnpj.length !== 14) return false;
           if (minRenda !== undefined && rendaAnual < minRenda) return false;

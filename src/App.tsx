@@ -1,13 +1,26 @@
-import clienteService from "./services/ClienteService";
+import Navbar from "./components/Shared/Navbar";
+import ListingScreen from "./pages/ListingScreen";
 
-function App({ skipped }: { skipped: number }) {
-  const { totalItems } = clienteService.list({ page: 1 });
+function App({
+  skipped,
+  failed = false,
+}: {
+  skipped?: number;
+  failed?: boolean;
+}) {
   return (
-    <main>
-      <h1>Clientes</h1>
-      <p>Total de clientes: {totalItems}</p>
-      {skipped > 0 && <p role="status">Registros não carregados: {skipped}</p>}
-    </main>
+    <>
+      <Navbar />
+      <main className="content-width page-content">
+        {failed ? (
+          <p role="alert">Não foi possível carregar os dados.</p>
+        ) : skipped === undefined ? (
+          <p role="status">Carregando dados…</p>
+        ) : (
+          <ListingScreen />
+        )}
+      </main>
+    </>
   );
 }
 

@@ -1,0 +1,38 @@
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  a[href] {
+    text-decoration: none;
+  }
+
+  /* Espaço máximo, mas encolher em overflow */
+  > div {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--background-thumbnail);
+  border-radius: var(--corner-radius);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.email {
+  display: block;
+  color: var(--foreground-secondary);
+  font-size: 0.875em;
+}
