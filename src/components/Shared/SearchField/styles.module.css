@@ -1,4 +1,5 @@
 .field {
+  min-height: var(--control-height);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -12,7 +13,7 @@
 .field input {
   flex: 1;
   min-width: 0;
-  padding-block: 0.65rem;
+  padding-block: 0;
   background: transparent;
   border: 0;
   color: var(--foreground-primary);

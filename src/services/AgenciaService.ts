@@ -14,6 +14,10 @@ class AgenciaService {
   findByCodigo(codigo: number): Agencia | undefined {
     return this.records.find((agencia) => agencia.codigo === codigo);
   }
+
+  list(): readonly Agencia[] {
+    return this.records;
+  }
 }
 
 export default new AgenciaService();

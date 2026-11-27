@@ -73,7 +73,7 @@ class ClienteService {
           if (minRenda !== undefined && rendaAnual < minRenda) return false;
           if (minPatrimonio !== undefined && patrimonio < minPatrimonio)
             return false;
-          if (agencia?.length && !agencia.includes(codigoAgencia)) return false;
+          if (agencia !== undefined && agencia !== codigoAgencia) return false;
           return (
             !key ||
             nome.toLowerCase().includes(key) ||

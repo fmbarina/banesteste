@@ -1,23 +1,40 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronRight,
+  SlidersHorizontal,
+} from "lucide-react";
+import { useRef, useState } from "react";
 
 import ClienteIdentity from "../../components/ListingScreen/ClienteIdentity";
+import FilterPanel from "../../components/ListingScreen/FilterPanel";
+import {
+  type Options,
+  equalOptions,
+  sortLabels,
+} from "../../components/ListingScreen/FilterPanel/options";
+import Button from "../../components/Shared/Button";
 import PaginationControls from "../../components/Shared/PaginationControls";
 import SearchField from "../../components/Shared/SearchField";
 import agenciaService from "../../services/AgenciaService";
 import clienteService, { pageSize } from "../../services/ClienteService";
-import type { ClienteSort, ClienteSortKey } from "../../types/ClienteTypes";
+import type { ClienteSortKey } from "../../types/ClienteTypes";
 import { formatCurrency, formatDocument } from "../../utils/StringUtils";
 import styles from "./styles.module.css";
 
 export default function ListingScreen() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [sort, setSort] = useState<ClienteSort>();
+  const [options, setOptions] = useState<Options>({});
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const { sort, filter } = options;
+  const active = !equalOptions(options, {});
   const { items, totalItems, totalPages } = clienteService.list({
     page,
     sort,
-    filter: { search },
+    filter: { ...filter, search },
   });
   const offset = (page - 1) * pageSize;
   const rows = items.map((cliente) => ({
@@ -26,7 +43,18 @@ export default function ListingScreen() {
     agencia: `${cliente.codigoAgencia} · ${agenciaService.findByCodigo(cliente.codigoAgencia)?.nome ?? "Agência não encontrada"}`,
   }));
 
-  function sortHeader(key: ClienteSortKey, label: string, className?: string) {
+  function dismiss() {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
+  function apply(next: Options) {
+    if (!equalOptions(next, options)) setPage(1);
+    setOptions(next);
+    dismiss();
+  }
+
+  function sortHeader(key: ClienteSortKey, className?: string) {
     const direction = sort?.key === key ? sort.direction : undefined;
     let Icon = ArrowUpDown;
     if (direction) {
@@ -42,12 +70,16 @@ export default function ListingScreen() {
       >
         <button
           type="button"
+          disabled={open}
           onClick={() => {
-            setSort({ key, direction: direction === "asc" ? "desc" : "asc" });
+            setOptions({
+              filter,
+              sort: { key, direction: direction === "asc" ? "desc" : "asc" },
+            });
             setPage(1);
           }}
         >
-          {label} <Icon size={14} aria-hidden="true" />
+          {sortLabels[key]} <Icon size={14} aria-hidden="true" />
         </button>
       </th>
     );
@@ -65,18 +97,33 @@ export default function ListingScreen() {
             setPage(1);
           }}
         />
+        <Button
+          ref={triggerRef}
+          className={styles.trigger}
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls={open ? "filter-panel" : undefined}
+          aria-label={`Filtrar e Ordernar${active ? " (opções ativas)" : ""}`}
+        >
+          <SlidersHorizontal size={18} aria-hidden="true" />
+          <span>Filtrar e Ordernar</span>
+          {active && <i aria-hidden="true" />}
+        </Button>
       </div>
+      {open && (
+        <FilterPanel options={options} onApply={apply} onDismiss={dismiss} />
+      )}
       <div className={rows.length ? styles.collection : undefined}>
         {rows.length > 0 && (
           <>
             <table className={styles.table} aria-label="Clientes">
               <thead>
                 <tr>
-                  {sortHeader("nome", "Cliente")}
-                  {sortHeader("cpfCnpj", "CPF / CNPJ", styles.document)}
-                  {sortHeader("agencia", "Agência")}
-                  {sortHeader("rendaAnual", "Renda anual", styles.amount)}
-                  {sortHeader("patrimonio", "Patrimônio", styles.amount)}
+                  {sortHeader("nome")}
+                  {sortHeader("cpfCnpj", styles.document)}
+                  {sortHeader("agencia")}
+                  {sortHeader("rendaAnual", styles.amount)}
+                  {sortHeader("patrimonio", styles.amount)}
                   {/* Essa coluna final é só pra seta ter seu espaço reservado  */}
                   <td className={styles.chevron} aria-hidden="true" />
                 </tr>
@@ -128,7 +175,7 @@ export default function ListingScreen() {
                 </strong>{" "}
                 de <strong>{totalItems}</strong>
               </>
-            ) : search.trim() ? (
+            ) : search.trim() || active ? (
               "Nenhum cliente encontrado."
             ) : (
               "Nenhum cliente cadastrado."

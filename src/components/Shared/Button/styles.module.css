@@ -1,0 +1,30 @@
+.button {
+  --button-fill: var(--background-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--control-height);
+  padding-inline: 1rem;
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--corner-radius);
+  background: var(--button-fill);
+  cursor: pointer;
+}
+
+.primary {
+  --button-fill: var(--foreground-primary);
+  color: var(--background-surface);
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: color-mix(in srgb, var(--button-fill), currentColor 9%);
+  }
+}
+
+.button:active {
+  background: color-mix(in srgb, var(--button-fill), black 20%);
+  transform: translateY(1px);
+}

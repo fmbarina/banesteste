@@ -12,6 +12,7 @@
   --foreground-secondary: light-dark(#585858, #b7b7b7);
   --font-size-small: 0.8rem;
   --corner-radius: 0.4rem;
+  --control-height: 2.88rem;
   font:
     100%/1.5 Inter,
     system-ui,

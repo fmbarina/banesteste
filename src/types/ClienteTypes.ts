@@ -34,7 +34,7 @@ export interface ClienteSort {
 
 export interface ClienteFilter {
   search?: string;
-  agencia?: number[];
+  agencia?: number;
   documentKind?: "cpf" | "cnpj";
   minRenda?: number;
   minPatrimonio?: number;
