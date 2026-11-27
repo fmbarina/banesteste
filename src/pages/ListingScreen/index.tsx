@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import ClienteIdentity from "../../components/ListingScreen/ClienteIdentity";
@@ -6,14 +6,17 @@ import PaginationControls from "../../components/Shared/PaginationControls";
 import SearchField from "../../components/Shared/SearchField";
 import agenciaService from "../../services/AgenciaService";
 import clienteService, { pageSize } from "../../services/ClienteService";
+import type { ClienteSort, ClienteSortKey } from "../../types/ClienteTypes";
 import { formatCurrency, formatDocument } from "../../utils/StringUtils";
 import styles from "./styles.module.css";
 
 export default function ListingScreen() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<ClienteSort>();
   const { items, totalItems, totalPages } = clienteService.list({
     page,
+    sort,
     filter: { search },
   });
   const offset = (page - 1) * pageSize;
@@ -22,6 +25,34 @@ export default function ListingScreen() {
     document: formatDocument(cliente.cpfCnpj),
     agencia: `${cliente.codigoAgencia} · ${agenciaService.findByCodigo(cliente.codigoAgencia)?.nome ?? "Agência não encontrada"}`,
   }));
+
+  function sortHeader(key: ClienteSortKey, label: string, className?: string) {
+    const direction = sort?.key === key ? sort.direction : undefined;
+    let Icon = ArrowUpDown;
+    if (direction) {
+      Icon = direction === "asc" ? ArrowUp : ArrowDown
+    }
+    return (
+      <th
+        scope="col"
+        className={className}
+        aria-sort={
+          direction && (direction === "asc" ? "ascending" : "descending")
+        }
+      >
+        <button
+          type="button"
+          onClick={() => {
+            setSort({ key, direction: direction === "asc" ? "desc" : "asc" });
+            setPage(1);
+          }}
+        >
+          {label} <Icon size={14} aria-hidden="true" />
+        </button>
+      </th>
+    );
+  }
+
   return (
     <>
       <h1 className={styles.title}>Clientes</h1>
@@ -41,15 +72,11 @@ export default function ListingScreen() {
             <table className={styles.table} aria-label="Clientes">
               <thead>
                 <tr>
-                  <th scope="col">Cliente</th>
-                  <th scope="col">CPF / CNPJ</th>
-                  <th scope="col">Agência</th>
-                  <th scope="col" className={styles.amount}>
-                    Renda anual
-                  </th>
-                  <th scope="col" className={styles.amount}>
-                    Patrimônio
-                  </th>
+                  {sortHeader("nome", "Cliente")}
+                  {sortHeader("cpfCnpj", "CPF / CNPJ")}
+                  {sortHeader("agencia", "Agência")}
+                  {sortHeader("rendaAnual", "Renda anual", styles.amount)}
+                  {sortHeader("patrimonio", "Patrimônio", styles.amount)}
                   <td aria-hidden="true" />
                 </tr>
               </thead>
