@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <header className={styles.bar}>
       <div className={`content-width ${styles.row}`}>
-        <a href="/">
+        <a href="#/">
           <Landmark size={20} aria-hidden="true" />
           Banesteste
         </a>

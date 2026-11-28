@@ -89,7 +89,7 @@ export default function ListingScreen() {
 
   return (
     <>
-      <h1 className={styles.title}>Clientes</h1>
+      <h1>Clientes</h1>
       <div className={styles.toolbar}>
         <SearchField
           label="Buscar por nome ou CPF / CNPJ"

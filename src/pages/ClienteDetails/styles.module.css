@@ -1,0 +1,70 @@
+.title a {
+  color: var(--foreground-secondary);
+  text-decoration: none;
+}
+
+.title a:is(:hover, :focus-visible) {
+  color: var(--foreground-primary);
+  text-decoration: underline;
+}
+
+.details dt {
+  color: var(--foreground-secondary);
+  font-size: var(--font-size-small);
+}
+
+.details {
+  border: 1px solid var(--border-neutral);
+  border-radius: var(--corner-radius);
+  background: var(--background-surface);
+  overflow-wrap: anywhere;
+}
+
+.details section {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.details section + section,
+.conta + .conta {
+  border-top: 1px solid var(--border-neutral);
+}
+
+.details h2,
+.details h3,
+.details dd {
+  margin: 0;
+}
+
+.details h2 {
+  font-size: 1.25rem;
+}
+
+.conta {
+  padding-top: 1rem;
+}
+
+.conta + .conta {
+  margin-top: 1rem;
+}
+
+.details h3 {
+  font-size: 1rem;
+}
+
+.details dl {
+  display: grid;
+  gap: 1rem 2rem;
+  margin: 1rem 0 0;
+}
+
+@media (--tablet) {
+  .details dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (--desktop) {
+  .details dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

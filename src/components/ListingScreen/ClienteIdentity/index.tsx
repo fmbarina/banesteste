@@ -18,7 +18,9 @@ export default function ClienteIdentity({ cliente }: { cliente: Cliente }) {
         {initials}
       </span>
       <div>
-        <strong className="truncate">{name}</strong>
+        <strong className="truncate">
+          <a href={`#/clientes/${encodeURIComponent(cliente.id)}`}>{name}</a>
+        </strong>
         <span className={`truncate ${styles.email}`}>{cliente.email}</span>
       </div>
     </div>
