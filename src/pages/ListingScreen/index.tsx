@@ -8,10 +8,11 @@ import {
 import { useRef, useState } from "react";
 
 import ClienteIdentity from "../../components/ListingScreen/ClienteIdentity";
+import ClienteRegistration from "../../components/ListingScreen/ClienteRegistration";
 import FilterPanel from "../../components/ListingScreen/FilterPanel";
 import {
-  type Options,
   equalOptions,
+  type Options,
   sortLabels,
 } from "../../components/ListingScreen/FilterPanel/options";
 import Button from "../../components/Shared/Button";
@@ -28,6 +29,7 @@ export default function ListingScreen() {
   const [page, setPage] = useState(1);
   const [options, setOptions] = useState<Options>({});
   const [open, setOpen] = useState(false);
+  const [registering, setRegistering] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const { sort, filter } = options;
   const active = !equalOptions(options, {});
@@ -109,7 +111,17 @@ export default function ListingScreen() {
           <span>Filtrar e Ordernar</span>
           {active && <i aria-hidden="true" />}
         </Button>
+        <Button
+          className={styles.create}
+          primary
+          onClick={() => setRegistering(true)}
+        >
+          Novo Cliente
+        </Button>
       </div>
+      {registering && (
+        <ClienteRegistration onClose={() => setRegistering(false)} />
+      )}
       {open && (
         <FilterPanel options={options} onApply={apply} onDismiss={dismiss} />
       )}

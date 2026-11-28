@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import agenciaService from "../../../services/AgenciaService";
+import layout from "../../../styles/dialog.module.css";
 import type { ClienteSortKey } from "../../../types/ClienteTypes";
 import Button from "../../Shared/Button";
 import { type Options, sortLabels } from "./options";
@@ -46,7 +47,7 @@ export default function FilterPanel({
       ref={dialogRef}
       id="filter-panel"
       aria-labelledby="filter-title"
-      className={styles.panel}
+      className={`${layout.panel} ${styles.panel}`}
       onCancel={(event) => {
         event.preventDefault();
         onDismiss();
@@ -87,7 +88,7 @@ export default function FilterPanel({
           });
         }}
       >
-        <div className={styles.fields}>
+        <div className={`${layout.fields} ${styles.fields}`}>
           <label>
             Agência
             <select name="agencia" defaultValue={filter?.agencia ?? ""}>

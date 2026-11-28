@@ -1,0 +1,29 @@
+.modal::backdrop {
+  background: var(--dialog-backdrop);
+}
+
+.fields {
+  align-items: start;
+}
+
+.optional {
+  color: var(--foreground-secondary);
+}
+
+.error {
+  color: var(--foreground-error);
+}
+
+@media (--tablet) {
+  .modal {
+    width: min(44rem, 90vw);
+    height: fit-content;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 1.5rem;
+  }
+
+  .fields label:has([name="endereco"]) {
+    grid-column: 1 / -1;
+  }
+}

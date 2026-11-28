@@ -19,12 +19,17 @@
 }
 
 @media (hover: hover) {
-  .button:hover {
+  .button:enabled:hover {
     background: color-mix(in srgb, var(--button-fill), currentColor 9%);
   }
 }
 
-.button:active {
+.button:enabled:active {
   background: color-mix(in srgb, var(--button-fill), black 20%);
   transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

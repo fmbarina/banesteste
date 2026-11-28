@@ -9,6 +9,10 @@
   display: none;
 }
 
+.create {
+  grid-column: 1 / -1;
+}
+
 .trigger i {
   width: 0.4rem;
   height: 0.4rem;
@@ -75,6 +79,14 @@
 }
 
 @media (--tablet) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .create {
+    grid-column: auto;
+  }
+
   .trigger span {
     display: inline;
   }
