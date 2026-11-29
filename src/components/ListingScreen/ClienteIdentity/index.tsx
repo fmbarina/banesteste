@@ -8,9 +8,9 @@ export default function ClienteIdentity({ cliente }: { cliente: Cliente }) {
   // Montamos um pseudo-avatar usando as iniciais do primeiro e último nome,
   // maiúsculas. Em um sistema real, isso poderia ser substituído por
   // thumbnails de fotos de perfil.
-  let initials = words[0].charAt(0)
-  if (words.length > 1) initials += words[words.length - 1].charAt(0)
-  initials = initials.toLocaleUpperCase("pt-BR")
+  let initials = words[0].charAt(0);
+  if (words.length > 1) initials += words[words.length - 1].charAt(0);
+  initials = initials.toLocaleUpperCase("pt-BR");
 
   return (
     <div className={styles.identity}>

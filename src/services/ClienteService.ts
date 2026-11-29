@@ -110,11 +110,12 @@ class ClienteService {
         "CPF/CNPJ já cadastrado.",
       );
 
-    if (rg && rg !== "ISENTO")
+    if (rg && rg !== "ISENTO") {
       if (!/^[A-Z]{2}\d{7}$/.test(rg))
         throw new CreateClienteError("invalid_rg", "RG inválido.");
       if (this.records.some((other) => other.rg === rg))
         throw new CreateClienteError("duplicate_rg", "RG já cadastrado.");
+    }
 
     if (isBlank(email))
       throw new CreateClienteError("invalid_email", "E-mail inválido.");
