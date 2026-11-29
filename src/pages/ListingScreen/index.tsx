@@ -105,10 +105,10 @@ export default function ListingScreen() {
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls={open ? "filter-panel" : undefined}
-          aria-label={`Filtrar e Ordernar${active ? " (opções ativas)" : ""}`}
+          aria-label={`Filtrar e Ordenar${active ? " (opções ativas)" : ""}`}
         >
           <SlidersHorizontal size={18} aria-hidden="true" />
-          <span>Filtrar e Ordernar</span>
+          <span>Filtrar e Ordenar</span>
           {active && <i aria-hidden="true" />}
         </Button>
         <Button

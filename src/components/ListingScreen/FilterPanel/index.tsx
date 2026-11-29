@@ -54,7 +54,7 @@ export default function FilterPanel({
       }}
     >
       <header>
-        <h2 id="filter-title">Filtrar e Ordernar</h2>
+        <h2 id="filter-title">Filtrar e Ordenar</h2>
         <button
           className="icon-button"
           type="button"
